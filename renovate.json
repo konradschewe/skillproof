@@ -1,6 +1,63 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "config:best-practices",
+    ":enableVulnerabilityAlerts",
+    ":semanticCommits",
+    ":separateMultipleMajorReleases",
+    "group:allNonMajor"
+  ],
+  "dependencyDashboard": {
+    "labels": ["dependencies"]
+  },
+  "labels": ["dependencies"],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["* * 1-7 1-11 */7"]
+  },
+  "minimumReleaseAge": "3 days",
+  "osvVulnerabilityAlerts": true,
+  "schedule": ["* * 1-7 1-11 */7"],
+  "timezone": "Europe/Berlin",
+  "vulnerabilityAlerts": {
+    "rangeStrategy": "bump"
+  },
+  "packageRules": [
+    {
+      "matchPackageNames": ["node", "@types/node"],
+      "allowedVersions": "^20 || ^22 || ^24"
+    },
+    {
+      "groupName": "Node.js",
+      "matchPackageNames": ["node"],
+      "matchUpdateTypes": ["major", "minor"],
+      "automerge": false
+    },
+    {
+      "groupName": "Node.js",
+      "matchPackageNames": ["@types/node"],
+      "matchUpdateTypes": ["major"]
+    },
+    {
+      "groupName": "typescript",
+      "matchPackageNames": ["typescript"],
+      "matchUpdateTypes": ["major", "minor"],
+      "automerge": false
+    },
+    {
+      "groupName": "non-major github actions",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch", "digest"]
+    },
+    {
+      "matchDepTypes": ["engines"],
+      "semanticCommitType": "feat"
+    },
+    {
+      "matchDepTypes": ["dependencies"],
+      "matchUpdateTypes": ["major"],
+      "semanticCommitType": "feat"
+    }
   ]
 }
+
