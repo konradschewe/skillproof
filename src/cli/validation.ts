@@ -14,14 +14,18 @@ export interface ValidatedOptions {
 
 export function validateProvider(value: string): ProviderType {
   if (!PROVIDER_TYPES.includes(value as ProviderType)) {
-    throw new Error(`Invalid --provider "${value}". Must be one of: ${PROVIDER_TYPES.join(", ")}`);
+    throw new Error(
+      `Invalid --provider "${value}". Must be one of: ${PROVIDER_TYPES.join(", ")}`,
+    );
   }
   return value as ProviderType;
 }
 
 export function validateOutputFormat(value: string): OutputFormat {
   if (!OUTPUT_FORMATS.includes(value as OutputFormat)) {
-    throw new Error(`Invalid --output-format "${value}". Must be one of: ${OUTPUT_FORMATS.join(", ")}`);
+    throw new Error(
+      `Invalid --output-format "${value}". Must be one of: ${OUTPUT_FORMATS.join(", ")}`,
+    );
   }
   return value as OutputFormat;
 }
@@ -29,17 +33,23 @@ export function validateOutputFormat(value: string): OutputFormat {
 export function validateConcurrency(value: string): number {
   const n = parseInt(value, 10);
   if (isNaN(n) || n < 1) {
-    throw new Error(`Invalid --concurrency "${value}". Must be a positive integer.`);
+    throw new Error(
+      `Invalid --concurrency "${value}". Must be a positive integer.`,
+    );
   }
   return n;
 }
 
-export function validateFailStatuses(value: string | undefined): AdoptionStatus[] {
+export function validateFailStatuses(
+  value: string | undefined,
+): AdoptionStatus[] {
   if (!value) return [];
   const statuses = value.split(",").map((s) => s.trim()) as AdoptionStatus[];
   const invalid = statuses.filter((s) => !ADOPTION_STATUSES.includes(s));
   if (invalid.length > 0) {
-    throw new Error(`Invalid --fail-on value(s): ${invalid.join(", ")}. Must be from: ${ADOPTION_STATUSES.join(", ")}`);
+    throw new Error(
+      `Invalid --fail-on value(s): ${invalid.join(", ")}. Must be from: ${ADOPTION_STATUSES.join(", ")}`,
+    );
   }
   return statuses;
 }

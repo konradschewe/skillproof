@@ -20,15 +20,27 @@ Every route must authenticate the incoming request by verifying the `Authorizati
 ```ts
 import { verifyToken } from "@internal/auth";
 
-export async function authenticate(req: Request, res: Response, next: NextFunction) {
+export async function authenticate(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) {
   const header = req.headers.authorization;
   if (!header?.startsWith("Bearer ")) {
-    return res.status(401).json({ error: { code: "UNAUTHENTICATED", message: "Authentication required" } });
+    return res
+      .status(401)
+      .json({
+        error: { code: "UNAUTHENTICATED", message: "Authentication required" },
+      });
   }
 
   const user = await verifyToken(header.slice(7));
   if (!user) {
-    return res.status(401).json({ error: { code: "UNAUTHENTICATED", message: "Authentication required" } });
+    return res
+      .status(401)
+      .json({
+        error: { code: "UNAUTHENTICATED", message: "Authentication required" },
+      });
   }
 
   req.user = user;

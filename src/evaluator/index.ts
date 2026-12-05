@@ -22,8 +22,21 @@ export interface EvaluatorOptions {
   noCache?: boolean;
 }
 
-export async function runEvaluator(options: EvaluatorOptions): Promise<EvaluationReport> {
-  const { skillsDir, repoPath, provider, cacheDir, filter, systemPrompt, strict, verbose, concurrency = 1, noCache = false } = options;
+export async function runEvaluator(
+  options: EvaluatorOptions,
+): Promise<EvaluationReport> {
+  const {
+    skillsDir,
+    repoPath,
+    provider,
+    cacheDir,
+    filter,
+    systemPrompt,
+    strict,
+    verbose,
+    concurrency = 1,
+    noCache = false,
+  } = options;
 
   const cache = new FileCache(cacheDir);
   await cache.load();
@@ -36,7 +49,11 @@ export async function runEvaluator(options: EvaluatorOptions): Promise<Evaluatio
     : skills;
 
   if (filteredSkills.length === 0) {
-    throw new Error(filter ? `No skills matching "${filter}" found in: ${skillsDir}` : `No SKILL.md files found in: ${skillsDir}`);
+    throw new Error(
+      filter
+        ? `No skills matching "${filter}" found in: ${skillsDir}`
+        : `No SKILL.md files found in: ${skillsDir}`,
+    );
   }
 
   console.error(`Found ${filteredSkills.length} skill(s).`);
@@ -50,13 +67,23 @@ export async function runEvaluator(options: EvaluatorOptions): Promise<Evaluatio
     repoContext = cachedContextEntry.context;
   } else {
     console.error(`  [context] Generating repo context...`);
-    const contextAgent = new RepoContextAgent(llmProvider, verbose, systemPrompt);
+    const contextAgent = new RepoContextAgent(
+      llmProvider,
+      verbose,
+      systemPrompt,
+    );
     repoContext = await contextAgent.generateContext(repoPath);
     cache.setRepoContext(repoHash, repoContext);
     await cache.save();
   }
 
-  const agent = new EvaluationAgent(llmProvider, verbose, systemPrompt, strict, repoContext);
+  const agent = new EvaluationAgent(
+    llmProvider,
+    verbose,
+    systemPrompt,
+    strict,
+    repoContext,
+  );
 
   const results: SkillEvaluationResult[] = new Array(filteredSkills.length);
   let nextIndex = 0;
@@ -66,28 +93,40 @@ export async function runEvaluator(options: EvaluatorOptions): Promise<Evaluatio
       const i = nextIndex++;
       const skill = filteredSkills[i];
       const skillHash = await hashDirectory(dirname(skill.path));
-      const cached = noCache ? null : cache.get(skill.name, skillHash, repoHash);
+      const cached = noCache
+        ? null
+        : cache.get(skill.name, skillHash, repoHash);
       if (cached) {
         console.error(`  [cache] ${skill.name}`);
         results[i] = cached.result as SkillEvaluationResult;
         continue;
       }
 
-      const previousResult = noCache ? null : cache.getLatestBySkillHash(skill.name, skillHash);
+      const previousResult = noCache
+        ? null
+        : cache.getLatestBySkillHash(skill.name, skillHash);
 
       if (verbose) {
         printSkillBanner(skill.name, i + 1, filteredSkills.length);
       } else {
         console.error(`  [eval]  ${skill.name}`);
       }
-      const result = await agent.evaluate(skill, repoPath, previousResult?.result as SkillEvaluationResult | undefined);
+      const result = await agent.evaluate(
+        skill,
+        repoPath,
+        previousResult?.result as SkillEvaluationResult | undefined,
+      );
       if (result.metrics) {
         const m = result.metrics;
-        const totalTokens = m.evaluator.inputTokens + m.evaluator.outputTokens + m.explorer.inputTokens + m.explorer.outputTokens;
+        const totalTokens =
+          m.evaluator.inputTokens +
+          m.evaluator.outputTokens +
+          m.explorer.inputTokens +
+          m.explorer.outputTokens;
         console.error(
           `          tokens=${totalTokens} (eval_in=${m.evaluator.inputTokens} eval_out=${m.evaluator.outputTokens}` +
-          ` expl_in=${m.explorer.inputTokens} expl_out=${m.explorer.outputTokens})` +
-          ` cost=$${m.estimatedCostUsd.toFixed(4)} duration=${(m.durationMs / 1000).toFixed(1)}s`
+            ` expl_in=${m.explorer.inputTokens} expl_out=${m.explorer.outputTokens})` +
+            ` cost=$${m.estimatedCostUsd.toFixed(4)} duration=${(m.durationMs / 1000).toFixed(1)}s`,
         );
       }
       cache.set(skill.name, skillHash, repoHash, result);
@@ -96,10 +135,20 @@ export async function runEvaluator(options: EvaluatorOptions): Promise<Evaluatio
   };
 
   try {
-    await Promise.all(Array.from({ length: Math.min(concurrency, filteredSkills.length) }, evaluateOne));
+    await Promise.all(
+      Array.from(
+        { length: Math.min(concurrency, filteredSkills.length) },
+        evaluateOne,
+      ),
+    );
   } finally {
     await cache.save();
   }
 
-  return { repoPath, skillsDir, evaluatedAt: new Date().toISOString(), results };
+  return {
+    repoPath,
+    skillsDir,
+    evaluatedAt: new Date().toISOString(),
+    results,
+  };
 }

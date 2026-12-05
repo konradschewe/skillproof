@@ -12,16 +12,19 @@ export async function discoverSkills(skillsDir: string): Promise<Skill[]> {
       const skillDir = skillMdPath.replace("/SKILL.md", "");
       const name = basename(skillDir);
 
-      const allFilePaths = await glob(join(skillDir, "**/*"), { absolute: true, nodir: true });
+      const allFilePaths = await glob(join(skillDir, "**/*"), {
+        absolute: true,
+        nodir: true,
+      });
       const files: SkillFile[] = await Promise.all(
         allFilePaths.map(async (filePath) => ({
           path: filePath.replace(skillDir + "/", ""),
           content: await readFile(filePath, "utf-8"),
-        }))
+        })),
       );
 
       return { name, path: skillMdPath, files };
-    })
+    }),
   );
 
   return skills;

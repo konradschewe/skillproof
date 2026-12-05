@@ -43,7 +43,11 @@ export function normalizeSearchPattern(pattern: unknown): unknown {
   if (typeof pattern !== "string") return pattern;
   // MCP server's search_files uses minimatch without auto-expansion: "main.py" won't
   // match "harness/main.py". Prefix bare filenames (no path separator, no glob chars) with "**/".
-  if (!pattern.includes("/") && !pattern.includes("*") && !pattern.includes("?")) {
+  if (
+    !pattern.includes("/") &&
+    !pattern.includes("*") &&
+    !pattern.includes("?")
+  ) {
     return `**/${pattern}`;
   }
   return pattern;

@@ -40,7 +40,11 @@ Reporting rules:
 - Evidence must only reference files in the target repository. Never cite skill-internal files (SKILL.md, templates/, references/, scripts/ within the skill package) — their presence in the repo is irrelevant to adoption.
 - In your reasoning, focus only on the applicable deliverables. Do not enumerate or explain N/A items — simply omit them.`;
 
-export function buildEvaluatorSystemPrompt(additionalContext?: string, strict?: boolean, repoContext?: string): string {
+export function buildEvaluatorSystemPrompt(
+  additionalContext?: string,
+  strict?: boolean,
+  repoContext?: string,
+): string {
   const modeInstruction = strict
     ? "\n\nEvaluate strictly: the exact APIs, patterns, and file locations described in the skill definition must be present. Functionally equivalent alternatives do not count as adoption."
     : "\n\nEvaluate functional intent: focus on whether the observable behavior is present, not whether the exact API names match. If all behaviors are present but via a different API or pattern than prescribed, rate 'divergent' — not 'partial'. Only rate 'partial' when an observable behavior is genuinely absent.";
@@ -65,7 +69,10 @@ export function buildEvaluatorSystemPrompt(additionalContext?: string, strict?: 
   return prompt;
 }
 
-export function buildUserPrompt(skill: Skill, previousResult?: SkillEvaluationResult): string {
+export function buildUserPrompt(
+  skill: Skill,
+  previousResult?: SkillEvaluationResult,
+): string {
   const fileTree = skill.files.map((f) => `  ${f.path}`).join("\n");
   const fileContents = skill.files
     .map((f) => `### ${f.path}\n\n${sanitizeTemplateMarkers(f.content)}`)
@@ -73,7 +80,9 @@ export function buildUserPrompt(skill: Skill, previousResult?: SkillEvaluationRe
 
   let previousResultSection = "";
   if (previousResult) {
-    const evidenceLines = previousResult.evidence.map((e) => `- ${e}`).join("\n");
+    const evidenceLines = previousResult.evidence
+      .map((e) => `- ${e}`)
+      .join("\n");
     previousResultSection = `\n\n## Previous Evaluation (prior repo commit, same skill version)
 
 Status: ${previousResult.status}
@@ -102,6 +111,9 @@ ${previousResultSection}
 Use explore_codebase to gather evidence about the target repository, then report your evaluation.`;
 }
 
-export function buildExplorerUserPrompt(question: string, repoPath: string): string {
+export function buildExplorerUserPrompt(
+  question: string,
+  repoPath: string,
+): string {
   return `Repo root: ${repoPath}\n\nFind evidence in the codebase relevant to this question:\n\n${question}`;
 }

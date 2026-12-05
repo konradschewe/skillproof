@@ -1,5 +1,9 @@
 import type { StructuredToolInterface } from "@langchain/core/tools";
-import { withExcludePatterns, withOutputLimit, withTemplateSanitization } from "./wrappers.js";
+import {
+  withExcludePatterns,
+  withOutputLimit,
+  withTemplateSanitization,
+} from "./wrappers.js";
 
 export const EXPLORER_TOOLS = new Set([
   "read_file",
@@ -11,7 +15,7 @@ export const EXPLORER_TOOLS = new Set([
 
 export function prepareExplorerTools(
   tools: StructuredToolInterface[],
-  excludePatterns: string[]
+  excludePatterns: string[],
 ): StructuredToolInterface[] {
   return tools
     .filter((t) => EXPLORER_TOOLS.has(t.name))
@@ -22,4 +26,7 @@ export function prepareExplorerTools(
 
 export { loadExcludePatterns } from "./patterns.js";
 export { createGrepTool } from "./grep.js";
-export { withTemplateSanitization, sanitizeTemplateMarkers } from "./wrappers.js";
+export {
+  withTemplateSanitization,
+  sanitizeTemplateMarkers,
+} from "./wrappers.js";

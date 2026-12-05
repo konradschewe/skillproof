@@ -1,10 +1,19 @@
 import { HumanMessage } from "@langchain/core/messages";
 import { MultiServerMCPClient } from "@langchain/mcp-adapters";
-import { countTokensApproximately, createAgent, summarizationMiddleware } from "langchain";
+import {
+  countTokensApproximately,
+  createAgent,
+  summarizationMiddleware,
+} from "langchain";
 import { createRequire } from "module";
 import type { LLMProvider } from "../providers/types.js";
 import { MetricsHandler } from "./metrics.js";
-import { createGrepTool, loadExcludePatterns, prepareExplorerTools, withTemplateSanitization } from "./tools/index.js";
+import {
+  createGrepTool,
+  loadExcludePatterns,
+  prepareExplorerTools,
+  withTemplateSanitization,
+} from "./tools/index.js";
 import { VerboseHandler } from "./verbose/index.js";
 
 const SUMMARIZE_TRIGGER_TOKENS = 40_000;
@@ -21,12 +30,12 @@ export class RepoContextAgent {
   constructor(
     private provider: LLMProvider,
     private verbose = false,
-    private userContext?: string
+    private userContext?: string,
   ) {}
 
   async generateContext(repoPath: string): Promise<string> {
     const serverPath = createRequire(import.meta.url).resolve(
-      "@modelcontextprotocol/server-filesystem/dist/index.js"
+      "@modelcontextprotocol/server-filesystem/dist/index.js",
     );
 
     const mcp = new MultiServerMCPClient({
@@ -65,8 +74,14 @@ export class RepoContextAgent {
       });
 
       const result = await agent.invoke(
-        { messages: [new HumanMessage(`Repo root: ${repoPath}\n\nAnalyse this repository and produce a concise summary.`)] },
-        { callbacks, recursionLimit: 1_000 } as any
+        {
+          messages: [
+            new HumanMessage(
+              `Repo root: ${repoPath}\n\nAnalyse this repository and produce a concise summary.`,
+            ),
+          ],
+        },
+        { callbacks, recursionLimit: 1_000 } as any,
       );
 
       const messages = result.messages as any[];
@@ -84,7 +99,7 @@ export class RepoContextAgent {
       const m = metricsHandler.data;
       console.error(
         `  [context] tokens=${m.inputTokens + m.outputTokens}` +
-        ` (in=${m.inputTokens} out=${m.outputTokens})`
+          ` (in=${m.inputTokens} out=${m.outputTokens})`,
       );
 
       return content;

@@ -49,7 +49,10 @@ export class MessageAccumulatorHandler extends MetricsHandler {
   readonly toolResults: string[] = [];
 
   handleToolEnd(output: unknown) {
-    const text = typeof output === "string" ? output : (output as any)?.content ?? JSON.stringify(output);
+    const text =
+      typeof output === "string"
+        ? output
+        : ((output as any)?.content ?? JSON.stringify(output));
     if (text?.trim()) this.toolResults.push(text);
   }
 }
@@ -59,7 +62,10 @@ export class EvaluatorMetricsHandler extends MetricsHandler {
   readonly explorerResults: string[] = [];
 
   handleToolEnd(output: unknown) {
-    const text = typeof output === "string" ? output : (output as any)?.content ?? JSON.stringify(output);
+    const text =
+      typeof output === "string"
+        ? output
+        : ((output as any)?.content ?? JSON.stringify(output));
     if (text?.trim()) this.explorerResults.push(text);
   }
 }

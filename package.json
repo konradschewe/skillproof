@@ -22,6 +22,7 @@
     "dev": "tsx src/cli.ts",
     "lint": "eslint .",
     "prettier": "prettier --check .",
+    "format": "prettier --write .",
     "prettier:fix": "prettier --write .",
     "test:manual": "bash test/manual/run.sh"
   },

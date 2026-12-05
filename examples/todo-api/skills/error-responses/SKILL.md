@@ -19,9 +19,15 @@ All error responses must follow a consistent structure so clients can handle the
 
 ```ts
 // ✅ correct
-res.status(404).json({ error: { code: "NOT_FOUND", message: "Todo not found" } });
-res.status(400).json({ error: { code: "VALIDATION_ERROR", message: "Title is required" } });
-res.status(500).json({ error: { code: "INTERNAL_ERROR", message: "Something went wrong" } });
+res
+  .status(404)
+  .json({ error: { code: "NOT_FOUND", message: "Todo not found" } });
+res
+  .status(400)
+  .json({ error: { code: "VALIDATION_ERROR", message: "Title is required" } });
+res
+  .status(500)
+  .json({ error: { code: "INTERNAL_ERROR", message: "Something went wrong" } });
 
 // ❌ wrong
 res.status(404).json({ message: "Not found" });

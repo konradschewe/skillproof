@@ -29,7 +29,10 @@ export async function hashDirectory(dir: string): Promise<string> {
 
 export function getRepoHash(repoPath: string): string {
   try {
-    return execSync("git rev-parse HEAD", { cwd: repoPath, encoding: "utf-8" }).trim();
+    return execSync("git rev-parse HEAD", {
+      cwd: repoPath,
+      encoding: "utf-8",
+    }).trim();
   } catch {
     return "unknown";
   }

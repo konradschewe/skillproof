@@ -1,6 +1,6 @@
 # Prove That Your Codebase Adopts the Skills
 
-*A new pattern for verifying coding agent output across teams.*
+_A new pattern for verifying coding agent output across teams._
 
 ---
 
@@ -65,13 +65,13 @@ None of this would surface in a typical code review. The code compiles. The test
 
 The full breakdown:
 
-| Skill | Status | What Skillproof found |
-|---|---|---|
-| `input-validation` | ✅ adopted | Zod `.safeParse()` used correctly on all request bodies |
-| `authentication` | ⚠️ partial | `DELETE /todos/:id` has no `authenticate` middleware |
-| `error-responses` | ⚠️ partial | 401 and 404 errors use `{ message }` instead of `{ error: { code, message } }` |
-| `authorization` | ⚠️ partial | No ownership check — any user can modify any todo |
-| `audit-logging` | ❌ missing | No `auditLog()` calls anywhere in the codebase |
+| Skill              | Status     | What Skillproof found                                                          |
+| ------------------ | ---------- | ------------------------------------------------------------------------------ |
+| `input-validation` | ✅ adopted | Zod `.safeParse()` used correctly on all request bodies                        |
+| `authentication`   | ⚠️ partial | `DELETE /todos/:id` has no `authenticate` middleware                           |
+| `error-responses`  | ⚠️ partial | 401 and 404 errors use `{ message }` instead of `{ error: { code, message } }` |
+| `authorization`    | ⚠️ partial | No ownership check — any user can modify any todo                              |
+| `audit-logging`    | ❌ missing | No `auditLog()` calls anywhere in the codebase                                 |
 
 The example is available at [`examples/todo-api`](../examples/todo-api) — you can run it yourself with any Anthropic API key.
 
@@ -93,13 +93,13 @@ For consumer teams, it means you have a feedback loop when the platform team upd
 
 It's worth being precise about what Skillproof is and is not.
 
-A linter checks syntax and patterns that can be expressed as deterministic rules. Skillproof evaluates *intent* — whether the implementation follows the practices described in natural language. It can reason about things no linter can express:
+A linter checks syntax and patterns that can be expressed as deterministic rules. Skillproof evaluates _intent_ — whether the implementation follows the practices described in natural language. It can reason about things no linter can express:
 
 > "Use `CustomerGateway` to resolve customer identity. Do not access the persistence layer directly. Propagate errors using the standard domain error model."
 
 That's not a rule. It's a design decision. And an LLM can evaluate whether the code follows it.
 
-This places Skillproof in an emerging category that architecture practitioners are starting to call *agentic fitness functions*: LLM-based evaluators that check whether codebases conform to architectural and implementation intent. The concept extends traditional architecture fitness functions — automated checks on architectural properties — to the kinds of rich, semantic practices that teams increasingly express as agent skills.
+This places Skillproof in an emerging category that architecture practitioners are starting to call _agentic fitness functions_: LLM-based evaluators that check whether codebases conform to architectural and implementation intent. The concept extends traditional architecture fitness functions — automated checks on architectural properties — to the kinds of rich, semantic practices that teams increasingly express as agent skills.
 
 ---
 

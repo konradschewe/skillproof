@@ -5,7 +5,8 @@ import jwt from "jsonwebtoken";
 export const todosRouter = Router();
 
 // In-memory store for the example
-const todos: { id: string; title: string; done: boolean; userId: string }[] = [];
+const todos: { id: string; title: string; done: boolean; userId: string }[] =
+  [];
 
 // Auth middleware — verifies JWT from Authorization header
 async function authenticate(req: Request, res: Response, next: NextFunction) {
@@ -14,7 +15,9 @@ async function authenticate(req: Request, res: Response, next: NextFunction) {
     return res.status(401).json({ message: "Unauthorized" });
   }
   try {
-    const payload = jwt.verify(header.slice(7), process.env.JWT_SECRET!) as { sub: string };
+    const payload = jwt.verify(header.slice(7), process.env.JWT_SECRET!) as {
+      sub: string;
+    };
     (req as any).user = { id: payload.sub };
     next();
   } catch {

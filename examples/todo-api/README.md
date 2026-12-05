@@ -26,13 +26,13 @@ todo-service/
 
 ## Expected results
 
-| Skill | Expected | Why |
-|---|---|---|
-| `input-validation` | ✅ adopted | `POST /todos` and `PATCH /todos/:id` both use Zod `.safeParse()` with correct 400 responses |
-| `error-responses` | 🔵 divergent | Validation errors follow the correct shape, but 401 and 404 errors return `{ message }` instead of `{ error: { code, message } }` |
-| `authentication` | ⚠️ partial | `GET`, `POST`, and `PATCH` routes verify the Bearer token — but `DELETE /todos/:id` has no `authenticate` middleware at all |
-| `authorization` | ❌ missing | No ownership check anywhere — any authenticated user can modify or delete any todo |
-| `audit-logging` | ❌ missing | No calls to `auditLog()` — write operations are not recorded |
+| Skill              | Expected     | Why                                                                                                                               |
+| ------------------ | ------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| `input-validation` | ✅ adopted   | `POST /todos` and `PATCH /todos/:id` both use Zod `.safeParse()` with correct 400 responses                                       |
+| `error-responses`  | 🔵 divergent | Validation errors follow the correct shape, but 401 and 404 errors return `{ message }` instead of `{ error: { code, message } }` |
+| `authentication`   | ⚠️ partial   | `GET`, `POST`, and `PATCH` routes verify the Bearer token — but `DELETE /todos/:id` has no `authenticate` middleware at all       |
+| `authorization`    | ❌ missing   | No ownership check anywhere — any authenticated user can modify or delete any todo                                                |
+| `audit-logging`    | ❌ missing   | No calls to `auditLog()` — write operations are not recorded                                                                      |
 
 ## Running
 

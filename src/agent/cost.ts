@@ -7,7 +7,15 @@ function normalizeModelId(modelId: string): string {
   return reordered.replace(/\./g, "-");
 }
 
-function tokenCost(m: AgentMetrics, cost: { input?: number; output?: number; cache_read?: number; cache_write?: number }): number {
+function tokenCost(
+  m: AgentMetrics,
+  cost: {
+    input?: number;
+    output?: number;
+    cache_read?: number;
+    cache_write?: number;
+  },
+): number {
   const input = cost.input ?? 3;
   const output = cost.output ?? 15;
   const cacheRead = cost.cache_read ?? input * 0.1;
@@ -23,17 +31,25 @@ function tokenCost(m: AgentMetrics, cost: { input?: number; output?: number; cac
 function fallbackCost(metrics: EvaluationMetrics): number {
   const evalIn = metrics.evaluator.inputTokens / 1_000_000;
   const evalOut = metrics.evaluator.outputTokens / 1_000_000;
-  const exprIn = (metrics.explorer.inputTokens + metrics.explorer.cacheWriteTokens) / 1_000_000;
+  const exprIn =
+    (metrics.explorer.inputTokens + metrics.explorer.cacheWriteTokens) /
+    1_000_000;
   const exprOut = metrics.explorer.outputTokens / 1_000_000;
   const exprCacheRead = metrics.explorer.cacheReadTokens / 1_000_000;
-  return evalIn * 3.0 + evalOut * 15.0 + exprIn * 1.0 + exprOut * 5.0 + exprCacheRead * 0.1;
+  return (
+    evalIn * 3.0 +
+    evalOut * 15.0 +
+    exprIn * 1.0 +
+    exprOut * 5.0 +
+    exprCacheRead * 0.1
+  );
 }
 
 export async function estimateCost(
   metrics: EvaluationMetrics,
   evaluatorModelId: string,
   explorerModelId: string,
-  providerName = "anthropic"
+  providerName = "anthropic",
 ): Promise<number> {
   try {
     const provider = await fetchModels(providerName);
@@ -43,11 +59,19 @@ export async function estimateCost(
     const evalModel = resolveModel(evaluatorModelId);
     const exprModel = resolveModel(explorerModelId);
 
-    if (!evalModel?.cost?.input || !evalModel.cost.output || !exprModel?.cost?.input || !exprModel.cost.output) {
+    if (
+      !evalModel?.cost?.input ||
+      !evalModel.cost.output ||
+      !exprModel?.cost?.input ||
+      !exprModel.cost.output
+    ) {
       return fallbackCost(metrics);
     }
 
-    return tokenCost(metrics.evaluator, evalModel.cost) + tokenCost(metrics.explorer, exprModel.cost);
+    return (
+      tokenCost(metrics.evaluator, evalModel.cost) +
+      tokenCost(metrics.explorer, exprModel.cost)
+    );
   } catch {
     return fallbackCost(metrics);
   }
