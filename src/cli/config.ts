@@ -26,7 +26,10 @@ export function loadConfigFile(configPath: string): CliConfig {
   const result = { ...raw };
   for (const key of PATH_KEYS) {
     if (typeof result[key] === "string") {
-      (result as Record<string, unknown>)[key] = resolve(dir, result[key] as string);
+      (result as Record<string, unknown>)[key] = resolve(
+        dir,
+        result[key] as string,
+      );
     }
   }
   // Resolve outputFile path(s)

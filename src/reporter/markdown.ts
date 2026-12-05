@@ -1,6 +1,15 @@
 import type { EvaluationReport } from "../evaluator/types.js";
 
-const statusIcon = (s: string) => s === "adopted" ? "✅" : s === "divergent" ? "🔵" : s === "partial" ? "⚠️" : s === "not-applicable" ? "➖" : "❌";
+const statusIcon = (s: string) =>
+  s === "adopted"
+    ? "✅"
+    : s === "divergent"
+      ? "🔵"
+      : s === "partial"
+        ? "⚠️"
+        : s === "not-applicable"
+          ? "➖"
+          : "❌";
 
 function metricsSection(report: EvaluationReport): string {
   const evaluated = report.results.filter((r) => r.metrics);
@@ -8,9 +17,18 @@ function metricsSection(report: EvaluationReport): string {
 
   const tokens = evaluated.reduce((acc, r) => {
     const m = r.metrics!;
-    return acc + m.evaluator.inputTokens + m.evaluator.outputTokens + m.explorer.inputTokens + m.explorer.outputTokens;
+    return (
+      acc +
+      m.evaluator.inputTokens +
+      m.evaluator.outputTokens +
+      m.explorer.inputTokens +
+      m.explorer.outputTokens
+    );
   }, 0);
-  const cost = evaluated.reduce((acc, r) => acc + r.metrics!.estimatedCostUsd, 0);
+  const cost = evaluated.reduce(
+    (acc, r) => acc + r.metrics!.estimatedCostUsd,
+    0,
+  );
   const ms = evaluated.reduce((acc, r) => acc + r.metrics!.durationMs, 0);
   const cached = report.results.length - evaluated.length;
 
@@ -31,9 +49,10 @@ export function renderMarkdown(report: EvaluationReport): string {
 
   const details = report.results
     .map((r) => {
-      const evidenceBlock = r.evidence.length > 0
-        ? `\n<details>\n<summary><strong>Evidence</strong> (${r.evidence.length} item${r.evidence.length !== 1 ? "s" : ""})</summary>\n\n${r.evidence.map((e) => `- \`${e}\``).join("\n")}\n\n</details>`
-        : "";
+      const evidenceBlock =
+        r.evidence.length > 0
+          ? `\n<details>\n<summary><strong>Evidence</strong> (${r.evidence.length} item${r.evidence.length !== 1 ? "s" : ""})</summary>\n\n${r.evidence.map((e) => `- \`${e}\``).join("\n")}\n\n</details>`
+          : "";
       return `### ${statusIcon(r.status)} ${r.skillName}\n\n**Status:** ${r.status}\n\n${r.reasoning}${evidenceBlock}`;
     })
     .join("\n\n---\n\n");

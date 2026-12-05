@@ -31,24 +31,27 @@ GitHub Pages (read-only dashboard)
 ### Components
 
 **Hub Repo** (`skillproof-hub`) — the only new repo needed:
+
 - `results/{org}__{repo}/latest.json` — per-repo evaluation results
 - `.github/workflows/collect.yml` — scheduled pull workflow
 - `.github/workflows/dashboard.yml` — regenerates HTML on every push to `results/**`
 - `index.html` → served via GitHub Pages
 
 **GitHub App** — auth only, no server:
+
 - Registered once, installed per org
 - Gives the hub workflow org-wide read access to clone repos
 - Alternative for getting started: fine-grained PAT as org secret
 
 **Result Schema** — `EvaluationReport` (from `@skillproof/cli`) enriched with GitHub context:
+
 ```json
 {
   "repo": "my-org/my-repo",
   "repoUrl": "https://github.com/my-org/my-repo",
   "sha": "abc123",
   "pushedAt": "2026-10-27T...",
-  "report": { }
+  "report": {}
 }
 ```
 
@@ -56,11 +59,11 @@ GitHub Pages (read-only dashboard)
 
 **Nothing locked in.** The hub repo is transport-agnostic — results land in `results/*.json` regardless of how they got there:
 
-| Variant | How results reach the hub | Status |
-|---|---|---|
-| Serverless Pull | Hub workflow clones + evaluates on schedule | **Priority** |
-| Push | `skillproof-action` commits after each CI run | Planned |
-| Server | Backend service pushes via API/git | Future |
+| Variant         | How results reach the hub                     | Status       |
+| --------------- | --------------------------------------------- | ------------ |
+| Serverless Pull | Hub workflow clones + evaluates on schedule   | **Priority** |
+| Push            | `skillproof-action` commits after each CI run | Planned      |
+| Server          | Backend service pushes via API/git            | Future       |
 
 The JSON schema is the contract. All variants write the same format.
 

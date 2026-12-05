@@ -21,7 +21,9 @@ router.get("/todos/:id", authenticate, async (req, res) => {
 
   // Return 404 regardless of whether the todo exists or belongs to someone else
   if (!todo || todo.userId !== req.user.id) {
-    return res.status(404).json({ error: { code: "NOT_FOUND", message: "Todo not found" } });
+    return res
+      .status(404)
+      .json({ error: { code: "NOT_FOUND", message: "Todo not found" } });
   }
 
   res.json(todo);

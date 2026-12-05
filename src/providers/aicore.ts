@@ -18,7 +18,7 @@ export class AICoreProvider implements LLMProvider {
     return new OrchestrationClient(
       { promptTemplating: { model: { name: EVALUATOR_MODEL_ID } } },
       {},
-      this.resourceGroup ? { resourceGroup: this.resourceGroup } : undefined
+      this.resourceGroup ? { resourceGroup: this.resourceGroup } : undefined,
     ) as unknown as BaseChatModel;
   }
 
@@ -26,7 +26,7 @@ export class AICoreProvider implements LLMProvider {
     return new OrchestrationClient(
       { promptTemplating: { model: { name: EXPLORER_MODEL_ID } } },
       {},
-      this.resourceGroup ? { resourceGroup: this.resourceGroup } : undefined
+      this.resourceGroup ? { resourceGroup: this.resourceGroup } : undefined,
     ) as unknown as BaseChatModel;
   }
 }

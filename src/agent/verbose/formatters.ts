@@ -26,18 +26,22 @@ export function formatResult(output: unknown): string {
     typeof output === "string"
       ? output
       : typeof (output as any)?.content === "string"
-      ? (output as any).content
-      : JSON.stringify(output);
+        ? (output as any).content
+        : JSON.stringify(output);
 
   let clean = text;
   try {
     const obj = JSON.parse(text);
     if (obj?.type === "text" && typeof obj.text === "string") clean = obj.text;
-  } catch { /* keep raw */ }
+  } catch {
+    /* keep raw */
+  }
 
-  const truncated = clean.length > MAX_RESULT_CHARS
-    ? clean.slice(0, MAX_RESULT_CHARS) + `\n  ${c.dim}[… ${clean.length - MAX_RESULT_CHARS} more chars]${c.reset}`
-    : clean;
+  const truncated =
+    clean.length > MAX_RESULT_CHARS
+      ? clean.slice(0, MAX_RESULT_CHARS) +
+        `\n  ${c.dim}[… ${clean.length - MAX_RESULT_CHARS} more chars]${c.reset}`
+      : clean;
 
   return truncated
     .split("\n")
@@ -48,12 +52,12 @@ export function formatResult(output: unknown): string {
 export function friendlyTool(toolName: unknown): string {
   if (typeof toolName !== "string") return "tool";
   const map: Record<string, string> = {
-    search_files:        "search_files",
-    read_file:           "read_file",
+    search_files: "search_files",
+    read_file: "read_file",
     read_multiple_files: "read_multiple_files",
-    list_directory:      "list_directory",
-    directory_tree:      "directory_tree",
-    explore_codebase:    "explore_codebase",
+    list_directory: "list_directory",
+    directory_tree: "directory_tree",
+    explore_codebase: "explore_codebase",
   };
   return map[toolName] ?? toolName;
 }

@@ -40,13 +40,23 @@ export class FileCache {
     await writeFile(this.cachePath, JSON.stringify(this.cache, null, 2));
   }
 
-  get(skillName: string, skillHash: string, repoHash: string): CacheEntry | null {
+  get(
+    skillName: string,
+    skillHash: string,
+    repoHash: string,
+  ): CacheEntry | null {
     const entry = this.cache.entries[skillName];
-    if (!entry || entry.skillHash !== skillHash || entry.repoHash !== repoHash) return null;
+    if (!entry || entry.skillHash !== skillHash || entry.repoHash !== repoHash)
+      return null;
     return entry;
   }
 
-  set(skillName: string, skillHash: string, repoHash: string, result: unknown): void {
+  set(
+    skillName: string,
+    skillHash: string,
+    repoHash: string,
+    result: unknown,
+  ): void {
     this.cache.entries[skillName] = {
       skillName,
       skillHash,
@@ -56,7 +66,10 @@ export class FileCache {
     };
   }
 
-  getLatestBySkillHash(skillName: string, skillHash: string): CacheEntry | null {
+  getLatestBySkillHash(
+    skillName: string,
+    skillHash: string,
+  ): CacheEntry | null {
     const entry = this.cache.entries[skillName];
     if (!entry || entry.skillHash !== skillHash) return null;
     return entry;
@@ -69,6 +82,10 @@ export class FileCache {
   }
 
   setRepoContext(repoHash: string, context: string): void {
-    this.cache.repoContext = { repoHash, context, evaluatedAt: new Date().toISOString() };
+    this.cache.repoContext = {
+      repoHash,
+      context,
+      evaluatedAt: new Date().toISOString(),
+    };
   }
 }

@@ -24,12 +24,12 @@ test/manual/
 
 ## Expected Results
 
-| Skill | Expected | Why |
-|---|---|---|
-| `skill-env-config` | ✅ adopted | `config.ts` exports a `config` object, reads all values from `process.env` with `??` defaults |
-| `skill-env-validation` | 🔵 divergent | `env.ts` validates required vars at startup and throws on missing — all behaviors present, but via a custom `requireEnv()` helper instead of `z.object().parse()` |
-| `skill-request-logging` | ❌ missing | No logging middleware anywhere in the fixture |
-| `skill-typed-errors` | ⚠️ partial | `AppError` base class and two subtypes exist, but `statusCode` is missing from all subclasses and `UnauthorizedError` is absent |
+| Skill                   | Expected     | Why                                                                                                                                                               |
+| ----------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `skill-env-config`      | ✅ adopted   | `config.ts` exports a `config` object, reads all values from `process.env` with `??` defaults                                                                     |
+| `skill-env-validation`  | 🔵 divergent | `env.ts` validates required vars at startup and throws on missing — all behaviors present, but via a custom `requireEnv()` helper instead of `z.object().parse()` |
+| `skill-request-logging` | ❌ missing   | No logging middleware anywhere in the fixture                                                                                                                     |
+| `skill-typed-errors`    | ⚠️ partial   | `AppError` base class and two subtypes exist, but `statusCode` is missing from all subclasses and `UnauthorizedError` is absent                                   |
 
 ## Running
 
@@ -50,12 +50,15 @@ npm run test:manual anthropic -- --output-format html --output-file /tmp/report.
 ## Environment Variables
 
 ### Anthropic
+
 ```bash
 export ANTHROPIC_API_KEY=sk-ant-...
 ```
 
 ### SAP AI Core
+
 The AI Core provider reads service credentials from the environment. Set one of:
+
 ```bash
 # Option A: service key as JSON string
 export AICORE_SERVICE_KEY='{"clientid":"...","clientsecret":"...","url":"...","serviceurls":{"AI_API_URL":"..."}}'

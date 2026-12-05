@@ -81,22 +81,22 @@ skillproof \
 
 All options can be set via CLI flags or a [config file](#config-file) (`--config`). CLI flags always take precedence.
 
-| Flag | Config key | Type | Default | Description |
-|---|---|---|---|---|
-| `--config <path>` | — | string | — | Path to a JSON config file. All path values inside are resolved relative to the config file. |
-| `--skills-dir <path>` | `skillsDir` | string | **required** | Directory containing `SKILL.md` files. Searched recursively. |
-| `--repo-path <path>` | `repoPath` | string | `process.cwd()` | Repository to evaluate. |
-| `--filter <substring>` | `filter` | string | — | Only evaluate skills whose name contains this substring. |
-| `--provider <type>` | `provider` | `anthropic` \| `aicore` | `anthropic` | LLM provider. See [Providers](#providers). |
-| `--system-prompt <text>` | `systemPrompt` | string | — | Additional context passed to both the repo context agent and the skill evaluator. Use to describe repo-specific architecture that affects skill evaluation (e.g. "this is a shared library, not a concrete agent"). |
-| `--strict` | `strict` | boolean | `false` | Require exact APIs and patterns as specified. Without `--strict`, functionally equivalent implementations are accepted as `adopted`. See [Adoption statuses](#adoption-statuses). |
-| `--concurrency <n>` | `concurrency` | integer | `1` | Number of skills to evaluate in parallel. |
-| `--cache-dir <path>` | `cacheDir` | string | `.skillproof-cache` | Directory for the evaluation cache. |
-| `--no-cache` | `noCache` | boolean | `false` | Skip cache and force re-evaluation of all skills. Results are still saved. |
-| `--output-format <fmt>` | `outputFormat` | `markdown` \| `github-summary` \| `json` \| `html` | `markdown` | See [Output formats](#output-formats). |
-| `--output-file <path>` | `outputFile` | string | — | Write output to file instead of stdout. |
-| `--fail-on <statuses>` | `failOn` | comma-separated | — | Exit with code `1` if any skill matches one of the given statuses. See [CI usage](#ci-usage). |
-| `--verbose` | `verbose` | boolean | `false` | Stream agent reasoning and tool calls to stderr. |
+| Flag                     | Config key     | Type                                               | Default             | Description                                                                                                                                                                                                         |
+| ------------------------ | -------------- | -------------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--config <path>`        | —              | string                                             | —                   | Path to a JSON config file. All path values inside are resolved relative to the config file.                                                                                                                        |
+| `--skills-dir <path>`    | `skillsDir`    | string                                             | **required**        | Directory containing `SKILL.md` files. Searched recursively.                                                                                                                                                        |
+| `--repo-path <path>`     | `repoPath`     | string                                             | `process.cwd()`     | Repository to evaluate.                                                                                                                                                                                             |
+| `--filter <substring>`   | `filter`       | string                                             | —                   | Only evaluate skills whose name contains this substring.                                                                                                                                                            |
+| `--provider <type>`      | `provider`     | `anthropic` \| `aicore`                            | `anthropic`         | LLM provider. See [Providers](#providers).                                                                                                                                                                          |
+| `--system-prompt <text>` | `systemPrompt` | string                                             | —                   | Additional context passed to both the repo context agent and the skill evaluator. Use to describe repo-specific architecture that affects skill evaluation (e.g. "this is a shared library, not a concrete agent"). |
+| `--strict`               | `strict`       | boolean                                            | `false`             | Require exact APIs and patterns as specified. Without `--strict`, functionally equivalent implementations are accepted as `adopted`. See [Adoption statuses](#adoption-statuses).                                   |
+| `--concurrency <n>`      | `concurrency`  | integer                                            | `1`                 | Number of skills to evaluate in parallel.                                                                                                                                                                           |
+| `--cache-dir <path>`     | `cacheDir`     | string                                             | `.skillproof-cache` | Directory for the evaluation cache.                                                                                                                                                                                 |
+| `--no-cache`             | `noCache`      | boolean                                            | `false`             | Skip cache and force re-evaluation of all skills. Results are still saved.                                                                                                                                          |
+| `--output-format <fmt>`  | `outputFormat` | `markdown` \| `github-summary` \| `json` \| `html` | `markdown`          | See [Output formats](#output-formats).                                                                                                                                                                              |
+| `--output-file <path>`   | `outputFile`   | string                                             | —                   | Write output to file instead of stdout.                                                                                                                                                                             |
+| `--fail-on <statuses>`   | `failOn`       | comma-separated                                    | —                   | Exit with code `1` if any skill matches one of the given statuses. See [CI usage](#ci-usage).                                                                                                                       |
+| `--verbose`              | `verbose`      | boolean                                            | `false`             | Stream agent reasoning and tool calls to stderr.                                                                                                                                                                    |
 
 ---
 
@@ -153,13 +153,13 @@ skillproof --provider aicore --skills-dir ...
 
 Each skill is assigned one of five statuses:
 
-| Status | Icon | Meaning |
-|---|---|---|
-| `adopted` | ✅ | The skill's requirements are clearly implemented. |
-| `divergent` | 🔵 | All required behaviors are present but via a different API or pattern than the skill prescribes. |
-| `partial` | ⚠️ | Some required behaviors are genuinely absent — not just implemented differently. |
-| `missing` | ❌ | The skill's requirements are not implemented at all. |
-| `not-applicable` | ➖ | The skill is intentionally irrelevant to this repository. |
+| Status           | Icon | Meaning                                                                                          |
+| ---------------- | ---- | ------------------------------------------------------------------------------------------------ |
+| `adopted`        | ✅   | The skill's requirements are clearly implemented.                                                |
+| `divergent`      | 🔵   | All required behaviors are present but via a different API or pattern than the skill prescribes. |
+| `partial`        | ⚠️   | Some required behaviors are genuinely absent — not just implemented differently.                 |
+| `missing`        | ❌   | The skill's requirements are not implemented at all.                                             |
+| `not-applicable` | ➖   | The skill is intentionally irrelevant to this repository.                                        |
 
 **Strict mode** (`--strict`): `divergent` is no longer an acceptable outcome. The exact APIs and patterns described in the skill must be present. Without `--strict`, a functionally equivalent implementation counts as `adopted`, and only a complete-but-different implementation gets `divergent`.
 
@@ -193,8 +193,20 @@ The raw evaluation report as JSON:
       "metrics": {
         "durationMs": 12300,
         "estimatedCostUsd": 0.0042,
-        "evaluator": { "llmCalls": 2, "inputTokens": 5000, "outputTokens": 300, "cacheReadTokens": 0, "cacheWriteTokens": 0 },
-        "explorer":  { "llmCalls": 3, "inputTokens": 8000, "outputTokens": 500, "cacheReadTokens": 0, "cacheWriteTokens": 0 }
+        "evaluator": {
+          "llmCalls": 2,
+          "inputTokens": 5000,
+          "outputTokens": 300,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0
+        },
+        "explorer": {
+          "llmCalls": 3,
+          "inputTokens": 8000,
+          "outputTokens": 500,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0
+        }
       }
     }
   ]
@@ -217,10 +229,10 @@ skillproof --skills-dir ... --fail-on missing,partial
 
 Exit codes:
 
-| Code | Condition |
-|---|---|
-| `0` | All skills evaluated; no `--fail-on` statuses matched. |
-| `1` | A `--fail-on` status was matched, or an unrecoverable error occurred (missing `--skills-dir`, no `SKILL.md` files found, LLM error, etc.). |
+| Code | Condition                                                                                                                                  |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `0`  | All skills evaluated; no `--fail-on` statuses matched.                                                                                     |
+| `1`  | A `--fail-on` status was matched, or an unrecoverable error occurred (missing `--skills-dir`, no `SKILL.md` files found, LLM error, etc.). |
 
 Progress and per-skill metrics are always written to stderr, separate from the report output.
 
@@ -262,7 +274,7 @@ name: Skillproof
 
 on:
   schedule:
-    - cron: "0 6 * * 1"  # every Monday at 6am
+    - cron: "0 6 * * 1" # every Monday at 6am
   workflow_dispatch:
 
 permissions:
@@ -278,7 +290,7 @@ jobs:
         with:
           skills-dir: ./skills
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
-          concurrency: '5'
+          concurrency: "5"
           fail-on: missing,partial
           publish-pages: true
 ```

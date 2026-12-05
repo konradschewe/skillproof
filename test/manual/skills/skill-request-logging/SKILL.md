@@ -20,15 +20,19 @@ Every incoming HTTP request must be logged in structured JSON format before the 
 ```ts
 function requestLogger(req, res, next) {
   const start = Date.now();
-  console.log(JSON.stringify({ event: "request", method: req.method, path: req.path }));
+  console.log(
+    JSON.stringify({ event: "request", method: req.method, path: req.path }),
+  );
   res.on("finish", () => {
-    console.log(JSON.stringify({
-      event: "response",
-      method: req.method,
-      path: req.path,
-      statusCode: res.statusCode,
-      durationMs: Date.now() - start,
-    }));
+    console.log(
+      JSON.stringify({
+        event: "response",
+        method: req.method,
+        path: req.path,
+        statusCode: res.statusCode,
+        durationMs: Date.now() - start,
+      }),
+    );
   });
   next();
 }
